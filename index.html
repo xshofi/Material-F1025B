@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1025B | Materiales de clase</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#142536;font:1rem/1.6 system-ui,sans-serif}main{width:min(960px,calc(100% - 2rem));margin:3rem auto}h1{font:normal clamp(3rem,9vw,5rem)/1 Georgia,serif;margin:0}h2{font:normal 1.8rem Georgia,serif;margin:2.5rem 0 1rem}p{color:#344b5c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}.grid a{display:block;padding:1.25rem;background:white;border:1px solid #ccd7df;border-radius:12px;text-decoration:none;color:#075e66}.grid a:hover{border-color:#075e66}.grid a:focus-visible{outline:3px solid #16808a;outline-offset:3px}.grid strong{font-size:1.12rem}.grid p{margin:.25rem 0 0}
+</style>
+</head>
+<body><main>
+<nav aria-label="Navegación"><a href="https://xshofi.github.io/Inicio/" style="display:inline-block;margin-bottom:1.25rem;padding:.5rem .85rem;border:1px solid #ccd7df;border-radius:8px;background:#fff">Volver al perfil</a></nav>
+<h1>F1025B</h1><p>Materiales de clase y simulaciones interactivas.</p>
+<h2>Física 1</h2>
+<p id="estado" role="status">Cargando materiales…</p>
+<div class="grid" id="materiales"></div>
+<script>
+async function cargarMateriales() {
+  const estado = document.querySelector("#estado");
+  try {
+    const respuesta = await fetch("./ligas.txt", { cache: "no-cache" });
+    if (!respuesta.ok) throw new Error("Archivo no disponible");
+    const tarjetas = document.createDocumentFragment();
+    const lineas = (await respuesta.text()).split(/\r?\n/);
+    lineas.forEach((linea, i) => {
+      linea = linea.trim();
+      if (!linea || linea.startsWith("#")) return;
+      const partes = linea.split("|").map(campo => campo.trim());
+      const [titulo, enlace, descripcion, apertura] = partes.length === 1
+        ? ["", partes[0], ""]
+        : partes;
+      const url = new URL(enlace, document.baseURI);
+      if (!["https:", "http:"].includes(url.protocol)) throw new Error("Liga inválida en el renglón " + (i + 1));
+      const tarjeta = document.createElement("a");
+      tarjeta.href = url.href;
+      if (apertura?.toLowerCase() === "nueva") {
+        tarjeta.target = "_blank";
+        tarjeta.rel = "noopener";
+      }
+      const nombre = document.createElement("strong");
+      const archivo = url.pathname.split("/").filter(Boolean).at(-1) || url.hostname;
+      nombre.textContent = titulo || decodeURIComponent(archivo).replace(/\.html?$/i, "").replace(/-F1025B$/i, "").replace(/[-_]+/g, " ");
+      tarjeta.append(nombre);
+      if (descripcion) {
+        const texto = document.createElement("p");
+        texto.textContent = descripcion;
+        tarjeta.append(texto);
+      }
+      tarjetas.append(tarjeta);
+    });
+    estado.textContent = tarjetas.childElementCount ? "" : "Aún no hay materiales.";
+    estado.hidden = !estado.textContent;
+    document.querySelector("#materiales").replaceChildren(tarjetas);
+  } catch {
+    estado.textContent = location.protocol === "file:"
+      ? "Abre este índice desde GitHub Pages para cargar ligas.txt."
+      : "No se pudo cargar ligas.txt. Revisa el archivo e inténtalo de nuevo.";
+  }
+}
+cargarMateriales();
+</script>
+</main></body></html>
