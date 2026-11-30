@@ -272,43 +272,153 @@ input,select{font:inherit;color:var(--ink);background:white;border:1px solid #a4
       \[\boxed{\vec\tau_{\mathrm{net}}=\frac{d\vec L}{dt}}.\]</div>
     </div>
     <div class="sim-controls"><button class="btn" id="torqueNext">Next step</button><button class="btn secondary" id="torqueReset">Reset derivation</button><output id="torqueProgress">Step 1 of 8</output></div>
+    <div class="case">
+      <h3>When \(\vec\tau=0\)</h3>
+      <p>\[\frac{d\vec L}{dt}=0\quad\Longrightarrow\quad\vec L=\text{constant vector}.\]</p>
+      <p class="accent">Angular momentum is conserved.</p>
+    </div>
+  </div>
+  <h3 class="subhead">Torque examples</h3>
+  <div class="card">
+    <h3>Find torque from \(\vec L(t)\)</h3>
+    <p>Find \(\vec\tau(t)\) for each angular momentum vector.</p>
     <div class="grid">
-      <div class="case"><h3>When \(\vec\tau=0\)</h3><p>\[\frac{d\vec L}{dt}=0\quad\Longrightarrow\quad\vec L=\text{constant vector}.\]</p><p class="accent">Angular momentum is conserved.</p></div>
-      <div class="case"><h3>Find torque from \(\vec L(t)\)</h3><p>\(\vec L=(t,t^2,t^3)\Rightarrow\vec\tau=(1,2t,3t^2)\).</p><p>\(\vec L=(\cos3t,2t+5,t^2+3t)\Rightarrow\vec\tau=(-3\sin3t,2,2t+3)\).</p></div>
+      <div class="case">
+        <p>\(\vec L=(t,t^2,t^3)\)</p>
+        <details><summary>Show</summary><div class="inside">\(\vec\tau=(1,2t,3t^2)\)</div></details>
+      </div>
+      <div class="case">
+        <p>\(\vec L=(\cos3t,2t+5,t^2+3t)\)</p>
+        <details><summary>Show</summary><div class="inside">\(\vec\tau=(-3\sin3t,2,2t+3)\)</div></details>
+      </div>
     </div>
   </div>
   <div class="grid">
-    <div class="card"><h3>Tarzan: gravitational torque</h3><p>Use \(m=80\,\mathrm{kg}\), \(\vec r=(-7,-7,0)\,\mathrm m\), and \(\vec F_g=(0,-784.8,0)\,\mathrm N\).</p><div class="math-large">\[\vec\tau=\vec r\times\vec F_g=5493.6\,\hat k\ \mathrm{N\,m}\]</div><p class="small">Torque is measured in newton-metres, not joules.</p></div>
-    <div class="card"><h3>Motorcycle: lever arm</h3><p>For a force of \(784.8\,\mathrm N\) applied at \(r=0.35\,\mathrm m\), with the shown geometry \(\theta=30^\circ\):</p><div class="math-large">\[\tau=rF\cos30^\circ\approx237.9\,\mathrm{N\,m}\]</div><p>With a perpendicular finger lever arm of \(0.05\,\mathrm m\), the equivalent force is \(F=\tau/0.05\approx4.76\times10^3\,\mathrm N\).</p></div>
+    <div class="card">
+      <h3>Tarzan: gravitational torque</h3>
+      <p>Find the gravitational torque about the origin. Use \(m=80\,\mathrm{kg}\), \(\vec r=(-7,-7,0)\,\mathrm m\), and \(\vec F_g=(0,-784.8,0)\,\mathrm N\).</p>
+      <details>
+        <summary>Show</summary>
+        <div class="inside">
+          <div class="math-large">\[\vec\tau=\vec r\times\vec F_g=5493.6\,\hat k\ \mathrm{N\,m}\]</div>
+          <p class="small">Torque is measured in newton-metres.</p>
+        </div>
+      </details>
+    </div>
+    <div class="card">
+      <h3>Motorcycle: lever arm</h3>
+      <p>A force of \(784.8\,\mathrm N\) is applied \(0.35\,\mathrm m\) from the pivot. The force makes a \(60^\circ\) angle with \(\vec r\). Find the torque magnitude and the perpendicular finger force that produces the same torque at a lever arm of \(0.05\,\mathrm m\).</p>
+      <details>
+        <summary>Show</summary>
+        <div class="inside">
+          <div class="math-large">\[\tau=rF\sin60^\circ=rF\cos30^\circ\approx237.9\,\mathrm{N\,m}\]</div>
+          <p>The equivalent finger force is \(F=\tau/(0.05\,\mathrm m)\approx4.76\times10^3\,\mathrm N\).</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
 <section class="section" id="rigid" hidden role="tabpanel" aria-labelledby="tab-rigid" tabindex="0">
-  <div class="section-head"><div><h2>Rigid-Body Dynamics</h2><p>A dedicated section: translation of the center of mass, rotation, moment of inertia, and rotational energy.</p></div></div>
+  <div class="section-head"><h2>Rigid-Body Dynamics</h2></div>
   <div class="card">
-    <h3>Translation of the center of mass</h3><p>For particles making up a rigid body, write each position as \(\vec r_i=\vec R_{CM}+\vec r_i'\). Internal forces cancel in pairs, so the net external force governs the center of mass:</p>
-    <div class="answer center">\[\boxed{\vec F_{\mathrm{net}}=M\vec a_{CM}=\frac{d\vec P_{CM}}{dt}}\]</div>
-    <div class="math-large">\[K_{CM}=\frac12 Mv_{CM}^2\]</div>
+    <h3>Center of mass</h3>
+    <p>Where would you place the center of mass?</p>
+    <div class="math-large">\[\boxed{\vec r_{\mathrm{CM}}=\frac{\sum_i m_i\vec r_i}{M}},\qquad M=\sum_i m_i.\]</div>
+    <canvas id="cmPoints" width="720" height="320" style="width:100%" role="img" aria-label="Three point masses at (1,1), (5,1), and (3,4) metres."></canvas>
+    <div class="sim-controls">
+      <button type="button" class="btn" id="cmVectors">Show position vectors</button>
+      <button type="button" class="btn" id="cmReveal" disabled>Show center of mass</button>
+      <button type="button" class="btn secondary" id="cmReset">Reset</button>
+    </div>
+    <p id="cmResult" hidden aria-live="polite">The red point marks \(\vec r_{\mathrm{CM}}=(10/3,5/2)\,\mathrm m\).</p>
   </div>
+  <div class="card">
+    <h3>Center of mass in 2D</h3>
+    <div class="grid">
+      <div class="case">
+        <h4>Two equal masses</h4>
+        <p>Two \(2\,\mathrm{kg}\) particles are at \((-2,1)\) and \((4,3)\), in metres.</p>
+        <div>\[\vec r_{\mathrm{CM}}=\frac{2(-2,1)+2(4,3)}{4}\,\mathrm m=(1,2)\,\mathrm m.\]</div>
+      </div>
+      <div class="case">
+        <h4>Three unequal masses</h4>
+        <p>Use the three masses above.</p>
+        <div>\[\vec r_{\mathrm{CM}}=\frac{(1,1)+2(5,1)+3(3,4)}{6}\,\mathrm m=\left(\frac{10}{3},\frac52\right)\mathrm m.\]</div>
+      </div>
+    </div>
+    <p>In 3D, include \(z_{CM}=\sum_i m_i z_i/M\).</p>
+  </div>
+  <div class="card">
+    <h3>Translate and rotate a rigid body</h3>
+    <p>Move the center. Rotate the plate.</p>
+    <canvas id="rigidPose" width="720" height="320" style="width:100%" role="img" aria-label="An interactive rectangular plate with ten marked particles and its center of mass in red."></canvas>
+    <div class="sim-controls">
+      <label for="rigidX">\(x_{\mathrm{CM}}\) <output id="rigidXOut" for="rigidX"></output></label>
+      <input id="rigidX" type="range" min="2" max="9" step="0.1" value="5">
+      <label for="rigidY">\(y_{\mathrm{CM}}\) <output id="rigidYOut" for="rigidY"></output></label>
+      <input id="rigidY" type="range" min="1.3" max="3.8" step="0.1" value="2.5">
+      <label for="rigidAngle">Rotation <output id="rigidAngleOut" for="rigidAngle"></output></label>
+      <input id="rigidAngle" type="range" min="-180" max="180" step="1" value="65">
+    </div>
+  </div>
+  <div class="card">
+    <h3>Position of a point on the rigid body</h3>
+    <div style="position:relative">
+    <canvas id="rigidPosition" width="720" height="320" style="display:block;width:100%" role="img" aria-label="Three arrows form a triangle from the origin to the center of mass, from the center to point i, and from the origin directly to point i."></canvas>
+      <span id="rigidLabelPosition" style="position:absolute;color:#693bb0;font-weight:400;pointer-events:none">\(\vec{r}_i\)</span>
+      <span id="rigidLabelCM" style="position:absolute;color:#245d9e;font-weight:400;pointer-events:none">\(\vec{r}_{CM}\)</span>
+      <span id="rigidLabelRelative" style="position:absolute;color:#096e58;font-weight:400;pointer-events:none">\(\vec{r}_i'\)</span>
+    </div>
+    <div class="math-large">\[\boxed{\vec{r}_i=\vec{r}_{CM}+\vec{r}_i'}\]</div>
+    <ul>
+      <li>\(\vec{r}_{CM}\) goes from the origin to the center of mass.</li>
+      <li>\(\vec{r}_i'\) goes from the center of mass to point \(i\) on the body.</li>
+      <li>\(\vec{r}_i\) goes from the origin directly to point \(i\).</li>
+    </ul>
+    
+  </div>
+<div class="card"><h3>Translation of the center of mass</h3>
+<p>\(\vec F_{ij}\): force on \(i\) due to \(j\).</p>
+\[
+m_i\vec a_i=\vec F_i^{\,\mathrm{ext}}+\sum_{j\ne i}\vec F_{ij}.
+\]
+<figure style="margin:1em 0"><svg id="pairScene" viewBox="0 0 660 300" style="width:100%;background:#f5f9ff" role="img" aria-label="Two equal masses rotate about a red center of mass along a parabolic path. Blue internal forces point toward each other and both green external forces point downward.">
+<defs><marker id="pairBlue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#245d9e"/></marker><marker id="pairGreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#077556"/></marker></defs>
+<path d="M95 198 Q330 -48 565 198" fill="none" stroke="#a0aebe" stroke-dasharray="5 5"/>
+<g id="pairForces"></g><circle id="pairCenter" r="5" fill="#bd2936"/></svg>
+<figcaption>Blue: \(\vec F_{12},\vec F_{21}\). Green: external forces. Red: CM.</figcaption></figure>
+<button class="btn" id="pairPlay" type="button">Play</button> <button class="btn secondary" id="pairReset" type="button">Reset</button>
+<p>Which forces change the motion of the center of mass?</p>
+<p>What happens when we add the internal forces in pairs? \(\vec F_{ij}+\vec F_{ji}=\vec 0\).</p>
+<div class="rbSteps"><div>\[\vec F_{\rm ext}=\sum_i m_i\vec a_i\]</div><div hidden>\[=\frac{d^2}{dt^2}\sum_i m_i\vec r_i\]</div><div hidden>\[=M\frac{d^2}{dt^2}\left(\frac{\sum_i m_i\vec r_i}{M}\right)\]</div><div hidden>\[=M\frac{d^2\vec r_{CM}}{dt^2}\]</div><div hidden>\[=M\vec a_{CM}\]</div><button class="btn" type="button">Next step</button></div><p>\[\vec P=M\vec v_{CM},\qquad \vec F_{\mathrm{ext}}=\frac{d\vec P}{dt},\qquad K_{CM}=\tfrac12 Mv_{CM}^2.\]</p></div>
+<div class="card"><h3>Rotational kinetic energy in the center-of-mass frame</h3>
+<p>Which particle moves faster? Which completes a turn first?</p>
+<svg id="rbSpin" viewBox="-150 -125 300 250" style="width:100%;max-height:300px" role="img" aria-label="Ten particles rotate about their common center. Radial lines and tangential arrows compare two particles."><g id="rbRotor"><circle cx="42" cy="0" r="4.5" fill="#245d9e"/><circle cx="-42" cy="0" r="4.5" fill="#245d9e"/><g transform="rotate(0.0)"><path d="M0 0H42.0" stroke="#7095bb"/><path d="M42.0 0v-18.48m-3 5 3 -5 3 5" fill="none" stroke="#08765d" stroke-width="2"/></g><circle cx="0" cy="86" r="4.5" fill="#245d9e"/><circle cx="0" cy="-86" r="4.5" fill="#245d9e"/><g transform="rotate(90.0)"><path d="M0 0H86.0" stroke="#7095bb"/><path d="M86.0 0v-37.84m-3 5 3 -5 3 5" fill="none" stroke="#08765d" stroke-width="2"/></g><circle cx="73" cy="32" r="4.5" fill="#245d9e"/><circle cx="-73" cy="-32" r="4.5" fill="#245d9e"/><circle cx="38" cy="-68" r="4.5" fill="#245d9e"/><circle cx="-38" cy="68" r="4.5" fill="#245d9e"/><circle cx="19" cy="25" r="4.5" fill="#245d9e"/><circle cx="-19" cy="-25" r="4.5" fill="#245d9e"/></g><circle r="4" fill="#bd2936"/></svg>
+<button class="btn" id="rbPause" type="button">Pause rotation</button>
+<p>Circular motion at constant \(\omega\): \(\theta=\omega t\).</p>
+\[
+\begin{aligned}
+\vec r_i' &= r_{\perp i}(\cos\theta,\sin\theta),\\
+\vec v_i' &= r_{\perp i}\omega(-\sin\theta,\cos\theta),\\
+v_i' &=r_{\perp i}|\omega|.
+\end{aligned}
+\]
+<p>Sum over all particles.</p><div class="rbSteps"><div>\[K_i'=\tfrac12m_i r_{\perp i}^2\omega^2\]</div><div hidden>\[K_{\rm rot}=\sum_i\tfrac12m_i r_{\perp i}^2\omega^2\]</div><div hidden>\[K_{\rm rot}=\tfrac12\omega^2\boxed{\sum_i m_i r_{\perp i}^2}\]</div><div hidden>\[I_{CM}=\sum_i m_i r_{\perp i}^2\]</div><div hidden>\[K_{\rm rot}=\tfrac12 I_{CM}\omega^2\]</div><button class="btn" type="button">Next step</button></div><p>\[K=\tfrac12 Mv_{CM}^2+K_{\mathrm{rot}}.\qquad v_{CM}=0\ \Rightarrow\ K=K_{\mathrm{rot}}.\]</p></div>
   <div class="grid">
-    <div class="card"><h3>Moment of inertia · discrete masses</h3><p>For point masses, use each mass's perpendicular distance to the chosen axis:</p><div class="math-large">\[I=\sum_i m_i r_{\perp i}^{,2}\]</div><p>Example: \(m_1=7\,\mathrm{kg}\) at \((0,-3,0)\) and \(m_2=2\,\mathrm{kg}\) at \((0,4,0)\). About either the \(x\)- or \(z\)-axis, \(I=7(3)^2+2(4)^2=95\,\mathrm{kg\,m^2}\). About the \(y\)-axis, \(I=0\).</p></div>
-    <div class="card"><h3>Moment of inertia · continuous bodies</h3><p>For a continuous mass distribution:</p><div class="math-large">\[I=\int r_\perp^2\,dm=\int_V\rho\,r_\perp^2\,dV\]</div><p>The distance is always measured perpendicular to the selected rotation axis.</p></div>
+    <div class="card"><h3>Moment of inertia · discrete masses</h3><p>\(r_{\perp i}\): distance to the axis.</p><div class="math-large">\[I=\sum_i m_i r_{\perp i}^{2}\]</div></div>
+    <div class="card"><h3>Moment of inertia · continuous bodies</h3><div class="math-large">\[I=\int r_\perp^2\,dm=\int_V\rho\,r_\perp^2\,dV\]</div></div>
   </div>
-  <div class="card"><h3>Axis-dependent inertia · discrete example</h3><p>Masses in the \(xy\)-plane: \(m_1=2\,\mathrm{kg}\) at \((-2,3)\), \(m_2=3\,\mathrm{kg}\) at \((4,5)\), and \(m_3=4\,\mathrm{kg}\) at \((0,-7)\).</p><div class="grid3">
-    <div class="case"><h4>About the x-axis</h4>\(I_x=2(3)^2+3(5)^2+4(7)^2=289\,\mathrm{kg\,m^2}\)</div>
-    <div class="case"><h4>About the y-axis</h4>\(I_y=2(2)^2+3(4)^2+4(0)^2=56\,\mathrm{kg\,m^2}\)</div>
-    <div class="case"><h4>About the z-axis</h4>\(I_z=2(13)+3(41)+4(49)=345\,\mathrm{kg\,m^2}\)</div>
+  <div class="card"><h3>Axis-dependent inertia · discrete example</h3><p>Masses in the \(xy\)-plane: \(m_1=2\,\mathrm{kg}\) at \((-2,3)\), \(m_2=3\,\mathrm{kg}\) at \((4,5)\), and \(m_3=4\,\mathrm{kg}\) at \((0,-7)\).</p><p>Find the moment of inertia about each axis.</p><svg viewBox="0 0 460 300" style="width:100%;max-height:300px" role="img" aria-label="Three masses in the xy-plane, positive z out of the page"><path d="M45 133H417m-8 -4 8 4 -8 4 M196 278V12m-4 8 4 -8 4 8" fill="none" stroke="#496781"/><g fill="#284761" font-size="15"><text x="423" y="138">x</text><text x="207" y="18">y</text><text x="208" y="152">+z (out)</text></g><circle cx="196" cy="133" r="7" fill="white" stroke="#496781"/><circle cx="196" cy="133" r="2.5" fill="#496781"/><circle cx="160" cy="79" r="5" fill="#245d9e"/><text x="169" y="74" font-size="15">2 kg (-2, 3)</text><circle cx="268" cy="43" r="5" fill="#245d9e"/><text x="277" y="38" font-size="15">3 kg (4, 5)</text><circle cx="196" cy="259" r="5" fill="#245d9e"/><text x="205" y="254" font-size="15">4 kg (0, -7)</text></svg><div style="display:grid;gap:10px">
+    <div class="case"><h4>About the x-axis</h4><details><summary>Show result</summary>\(I_x=\sum_i m_i y_i^2\)<br>\(=2(3)^2+3(5)^2+4(7)^2\)<br>\(=289\,\mathrm{kg\,m^2}\)</details></div>
+    <div class="case"><h4>About the y-axis</h4><details><summary>Show result</summary>\(I_y=\sum_i m_i x_i^2\)<br>\(=2(2)^2+3(4)^2+4(0)^2\)<br>\(=56\,\mathrm{kg\,m^2}\)</details></div>
+    <div class="case"><h4>About the z-axis</h4><details><summary>Show result</summary>\(I_z=\sum_i m_i (x_i^2+y_i^2)\)<br>\(=2(13)+3(41)+4(49)\)<br>\(=345\,\mathrm{kg\,m^2}\)</details></div>
   </div></div>
-  <div class="card"><h3>Angular momentum and rotational energy</h3><p>For rotation about a fixed axis:</p><div class="grid">
+  <div class="card"><h3>Angular momentum and rotational energy</h3><p>Fixed principal axis.</p><div class="grid">
     <div class="case center"><h4>Angular momentum magnitude</h4><div class="math-large">\[L=I\omega\]</div></div>
     <div class="case center"><h4>Rotational kinetic energy</h4><div class="math-large">\[K_{rot}=\frac12I\omega^2\]</div></div>
-  </div><p>For a body that translates while rotating about its center of mass, \(K_{total}=\tfrac12 Mv_{CM}^2+\tfrac12 I_{CM}\omega^2\).</p></div>
-  <div class="card"><h3>Rolling object's kinetic energy</h3><p>Example data: \(M=7.25\,\mathrm{kg}\), \(R=0.105\,\mathrm m\), \(v_{CM}=10\,\mathrm{m/s}\), and one revolution per second \((\omega=2\pi\,\mathrm{rad/s})\). Model the object as a solid sphere, so \(I=\tfrac25MR^2\).</p><div class="math-large">\[K_{CM}=\tfrac12Mv_{CM}^2=362.5\,\mathrm J,\quad K_{rot}=\tfrac12I\omega^2\approx0.631\,\mathrm J\]</div><div class="answer center">\[K_{total}\approx363.13\,\mathrm J\]</div><p class="notice"><b>Check the rolling condition:</b> these values do not satisfy rolling without slipping, because \(v_{CM}\ne R\omega\). At \(1\,\mathrm{rev/s}\), the no-slip speed would be about \(0.660\,\mathrm{m/s}\).</p></div>
-  <div class="card"><h3>Torque about a fixed axis</h3><div class="math-large">\[\tau_{net}=\frac{dL}{dt}=\frac{d(I\omega)}{dt}\]</div><p>If \(I\) is constant, \(\boxed{\tau_{net}=I\alpha}\). If the net external torque is zero, \(I\omega\) remains constant even when \(I\) changes.</p></div>
-  <div class="card"><h3>Ice skater: changing the moment of inertia</h3><p>Two \(2\,\mathrm{kg}\) masses move from \(r=1\,\mathrm m\) to \(r=0.2\,\mathrm m\). Initially \(\omega_i=1\,\mathrm{rad/s}\), with negligible external torque.</p><div class="math-large">\[I_i=2(1)^2+2(1)^2=4,\quad I_f=2(0.2)^2+2(0.2)^2=0.16\]</div><div class="answer center">\[I_i\omega_i=I_f\omega_f\quad\Rightarrow\quad\boxed{\omega_f=25\,\mathrm{rad/s}}\]</div><p class="small">As the skater pulls the masses inward, the angular speed increases to keep angular momentum constant.</p></div>
-  <div class="card"><h3>Discrete particle and rotating disk</h3><p>A \(2\,\mathrm{kg}\) particle at \(r=0.70\,\mathrm m\) moves tangentially at \(3\,\mathrm{m/s}\), so its initial angular momentum is \(L=mr v=4.2\,\mathrm{kg\,m^2/s}\). If it couples to a disk with \(M=25\,\mathrm{kg}\), \(R=0.70\,\mathrm m\), initially at rest:</p><div class="math-large">\[I_{disk}=\tfrac12MR^2=6.125\,\mathrm{kg\,m^2},\quad \omega=\frac{L}{I}=0.686\,\mathrm{rad/s}\]</div><p>Time for a \(90^\circ\) turn: \(t=(\pi/2)/\omega\approx2.29\,\mathrm s\).</p></div>
-  <div class="card"><h3>Child moving from the center to the edge of a disk</h3><p>A uniform disk has \(M=100\,\mathrm{kg}\), \(R=3\,\mathrm m\), and rotates at \(1\) revolution per second. A \(20\,\mathrm{kg}\) child moves from the center to the edge. Assume no external torque.</p><div class="math-large">\[I_i=\tfrac12MR^2=450,\quad I_f=450+20(3)^2=630\]</div><div class="answer center">\[L_i=I_i(2\pi)=900\pi\quad\Rightarrow\quad\omega_f=\frac{900\pi}{630}=\frac{10\pi}{7}\approx4.49\,\mathrm{rad/s}\]</div><p>The final rotation rate is \(f_f=\omega_f/(2\pi)=5/7\approx0.714\) revolutions per second.</p></div>
-  <div class="card"><h3>Contraction and spin-up</h3><p>If a star contracts without losing mass and experiences negligible external torque, \(I_i\omega_i=I_f\omega_f\). For a uniform sphere, \(I=\tfrac25MR^2\), so:</p><div class="math-large">\[\omega_f=\left(\frac{R_i}{R_f}\right)^2\omega_i,\qquad T_f=T_i\left(\frac{R_f}{R_i}\right)^2\]</div><p>Using \(R_i=696{,}342\,\mathrm{km}\), \(T_i=27\,\mathrm{days}\), and \(R_f=4{,}000\,\mathrm{km}\), the final period is about \(77\,\mathrm s\) (about \(1.28\,\mathrm{min}\)).</p></div>
+  </div></div>
+  <div class="card"><h3>Rolling object's kinetic energy</h3><label>Object <select id="rollChoice"><option>Solid sphere</option><option>Thin spherical shell</option><option>Solid disk / cylinder</option><option>Thin hoop / cylindrical shell</option></select></label><p>\(M=7.25\,\mathrm{kg},\ R=0.105\,\mathrm m,\ \omega=2\pi\,\mathrm{rad/s},\ v_{CM}=R\omega\approx0.660\,\mathrm{m/s}\).</p><span class="rollI">\(I=\frac25MR^2\)</span><span class="rollI" hidden>\(I=\frac23MR^2\)</span><span class="rollI" hidden>\(I=\frac12MR^2\)</span><span class="rollI" hidden>\(I=MR^2\)</span><div class="motionCase" data-kind="rolling"><canvas width="600" height="200" style="width:100%" aria-label="rolling animation"></canvas><button class="btn secondary" type="button">Play</button></div><p>Rolling without slipping (slow motion).</p><button class="btn" id="rollShow">Show result</button><div>\[K_{CM}=\tfrac12 Mv_{CM}^2\]<p class="rollValue center" hidden></p></div><div>\[K_{rot}=\tfrac12 I\omega^2\]<p class="rollValue center" hidden></p></div><div>\[K_{total}=K_{CM}+K_{rot}\]<p class="rollValue center" hidden></p></div></div><div class="card"><h3>From particle angular momentum to torque</h3><p>Particles rotate in the \(xy\)-plane about the fixed \(z\)-axis through the CM.</p><div class="rbSteps"><div>\[\vec L_i=\vec r_i'\times m_i\vec v_i'\]</div><div hidden>\[\vec L_i=m_i r_i^2\omega\hat z\]</div><div hidden>\[\vec L=\left(\sum_i m_i r_i^2\right)\omega\hat z\]</div><div hidden>\[\vec L=I\omega\hat z\]</div><div hidden>\[\vec\tau_{\rm ext}=\frac{d(I\omega)}{dt}\hat z\]</div><div hidden>\[\vec\tau_{\rm ext}=0\Rightarrow I\omega=\mathrm{constant}\]</div><button class="btn" type="button">Next step</button></div></div><div class="card"><h3>Discrete particle and rotating disk</h3><p>A \(2\,\mathrm{kg}\) particle moving tangentially at \(3\,\mathrm{m/s}\) sticks to the rim of a stationary uniform disk (\(M=25\,\mathrm{kg},\ R=0.70\,\mathrm m\)). Find the final angular speed and the time for a quarter turn.</p><div class="motionCase" data-kind="capture"><canvas width="600" height="200" style="width:100%" aria-label="capture animation"></canvas><button class="btn secondary" type="button">Play</button></div><details><summary>Show result</summary>\[L_i=mvR=4.2\,\mathrm{kg\,m^2/s}\]\[I_f=(M/2+m)R^2=7.105\,\mathrm{kg\,m^2}\]\[L_i=L_f=I_f\omega_f\]\[\omega_f=\frac{L_i}{I_f}=\frac{4.2}{7.105}\approx0.591\,\mathrm{rad/s},\qquad t=\frac{\pi/2}{\omega_f}=2.66\,\mathrm s.\]</details></div><div class="card"><h3>Child moving from the center to the edge of a disk</h3><p>A \(20\,\mathrm{kg}\) child walks to the edge of a uniform disk (\(100\,\mathrm{kg},\ R=3\,\mathrm m\)) initially turning once per second. Find the final rotation rate.</p><div class="motionCase" data-kind="child"><canvas width="600" height="200" style="width:100%" aria-label="child animation"></canvas><button class="btn secondary" type="button">Play</button></div><details><summary>Show result</summary>\[I_i=450\,\mathrm{kg\,m^2},\quad I_f=(450+20\cdot3^2)\,\mathrm{kg\,m^2}\]\[\omega_f=\frac{450(2\pi)}{630}=\frac{10\pi}{7}\,\mathrm{rad/s},\quad f_f=5/7\,\mathrm{Hz}.\]</details></div><div class="card"><h3>Contraction and spin-up</h3><p>A uniform star contracts from \(696\,342\) to \(4\,000\,\mathrm{km}\) at constant mass and angular momentum. Its initial period is 27 days. Find its final period.</p><div class="motionCase" data-kind="star"><canvas width="600" height="200" style="width:100%" aria-label="star animation"></canvas><button class="btn secondary" type="button">Play</button></div><small>Schematic radius and spin.</small><details><summary>Show result</summary>\[I_i\omega_i=I_f\omega_f,\qquad T_f=T_i\left(\frac{R_f}{R_i}\right)^2\approx77\,\mathrm s.\]</details></div><div class="card"><h3>Ice skater pulling her arms inward</h3><p>Two \(2\,\mathrm{kg}\) masses move from \(r_i=1\,\mathrm m\) to \(r_f=0.20\,\mathrm m\). Initially \(\omega_i=1\,\mathrm{rad/s}\). Neglect body inertia and external torque.</p><div class="motionCase" data-kind="skater"><canvas width="600" height="200" style="width:100%" aria-label="skater animation"></canvas><button class="btn secondary" type="button">Play</button></div><p>What are the two moments of inertia?</p>\[I=\sum_i m_i r_i^2\]<details><summary>Show moments of inertia</summary>\[I_i=2(2)(1)^2=4\,\mathrm{kg\,m^2},\quad I_f=2(2)(0.2)^2=0.16\,\mathrm{kg\,m^2}.\]</details><p>How fast does she spin with her arms drawn in?</p>\[I_i\omega_i=I_f\omega_f\]<details><summary>Show final angular speed</summary>\[\omega_f=\frac{I_i\omega_i}{I_f}=\frac{(4)(1)}{0.16}\,\mathrm{rad/s}=25\,\mathrm{rad/s}.\]</details><details><summary>Instagram clip 1</summary><iframe loading="lazy" title="Instagram clip 1" src="https://www.instagram.com/p/CCwQJkYK1wP/embed/" style="width:100%;height:480px;border:0" allowfullscreen></iframe><a href="https://www.instagram.com/p/CCwQJkYK1wP/" target="_blank" rel="noopener">Open original video</a></details><details><summary>Instagram clip 2</summary><iframe loading="lazy" title="Instagram clip 2" src="https://www.instagram.com/p/CHdwVi8Jbms/embed/" style="width:100%;height:480px;border:0" allowfullscreen></iframe><a href="https://www.instagram.com/p/CHdwVi8Jbms/" target="_blank" rel="noopener">Open original video</a></details><details><summary>Yuzuru Hanyu · PyeongChang 2018</summary><iframe loading="lazy" title="Yuzuru Hanyu · PyeongChang 2018" src="https://www.youtube.com/embed/23EfsN7vEOA" style="width:100%;height:360px;border:0" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=23EfsN7vEOA" target="_blank" rel="noopener">Open original video</a></details></div>
 </section>
 </main>
 
@@ -1165,5 +1275,319 @@ selectHash();
 // Persistent floating reference panel.
 var drawer=document.getElementById('inertiaDrawer'),veil=document.getElementById('veil');function openDrawer(){drawer.classList.add('open');veil.classList.add('open');document.getElementById('closeDrawer').focus();}function closeDrawer(){drawer.classList.remove('open');veil.classList.remove('open');document.getElementById('inertiaButton').focus();}document.getElementById('inertiaButton').addEventListener('click',openDrawer);document.getElementById('closeDrawer').addEventListener('click',closeDrawer);veil.addEventListener('click',closeDrawer);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open'))closeDrawer();});
 </script>
-</body>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const blue = '#245d9e', red = '#bb2334', green = '#096e58', purple = '#693bb0';
+  const origin = [0, 0];
+
+  function plot(id, extent) {
+    const ctx = get(id).getContext('2d');
+    const point = ([x, y]) => [(720 - extent * 52) / 2 + x * 52, 286 - y * 52];
+    function line(a, b, color, width = 1) {
+      ctx.beginPath();
+      ctx.moveTo(...point(a));
+      ctx.lineTo(...point(b));
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    function text(p, value, color, dx, dy) {
+      const [x, y] = point(p);
+      ctx.font = 'bold 18px system-ui';
+      ctx.strokeStyle = '#f5f9ff';
+      ctx.lineWidth = 4;
+      ctx.strokeText(value, x + dx, y + dy);
+      ctx.fillStyle = color;
+      ctx.fillText(value, x + dx, y + dy);
+    }
+    function dot(p, color) {
+      ctx.beginPath();
+      ctx.arc(...point(p), 6, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    function arrow(a, b, color, label, dx = 5, dy = -8) {
+      line(a, b, color, 2.5);
+      const [ax, ay] = point(a), [bx, by] = point(b);
+      const angle = Math.atan2(by - ay, bx - ax);
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      for (const offset of [-0.5, 0.5]) {
+        ctx.lineTo(bx - 14 * Math.cos(angle + offset), by - 14 * Math.sin(angle + offset));
+      }
+      ctx.fillStyle = color;
+      ctx.fill();
+      const midpoint = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (label instanceof HTMLElement) {
+        const [x, y] = point(midpoint);
+        label.style.left = ((x + dx) / 720 * 100) + '%';
+        label.style.top = ((y + dy) / 320 * 100) + '%';
+      } else {
+        text(midpoint, label, color, dx, dy);
+      }
+    }
+    function grid() {
+      ctx.fillStyle = '#f5f9ff';
+      ctx.fillRect(0, 0, 720, 320);
+      for (let x = 1; x <= extent; x++) line([x, 0], [x, 5], '#d7e3ef');
+      for (let y = 1; y <= 5; y++) line([0, y], [extent, y], '#d7e3ef');
+      line(origin, [extent, 0], '#61748f');
+      line(origin, [0, 5], '#61748f');
+      text(origin, 'O', '#455976', -17, 20);
+      text([extent, 0], 'x (m)', '#455976', -17, 23);
+      text([0, 5], 'y (m)', '#455976', -50, -6);
+    }
+    function plate(corners) {
+      ctx.beginPath();
+      ctx.moveTo(...point(corners[0]));
+      corners.slice(1).forEach(corner => ctx.lineTo(...point(corner)));
+      ctx.closePath();
+      ctx.fillStyle = '#c2e1ef';
+      ctx.strokeStyle = blue;
+      ctx.lineWidth = 2;
+      ctx.fill();
+      ctx.stroke();
+    }
+    return { grid, dot, text, arrow, plate };
+  }
+
+  const particles = [[1, 1], [5, 1], [3, 4]];
+  const subscripts = ['₁', '₂', '₃'];
+  const masses = plot('cmPoints', 7);
+  const vectors = get('cmVectors'), reveal = get('cmReveal'), reset = get('cmReset');
+  function showMasses(stage) {
+    masses.grid();
+    particles.forEach((p, i) => {
+      if (stage >= 1) masses.arrow(origin, p, blue, 'r' + subscripts[i]);
+      masses.dot(p, blue);
+      masses.text(p, 'm' + subscripts[i] + ' = ' + (i + 1) + ' kg', blue, 10, -10);
+    });
+    if (stage === 2) {
+      const cm = [10 / 3, 5 / 2];
+      masses.dot(cm, red);
+      masses.text(cm, 'CM', red, 10, -9);
+    }
+    vectors.disabled = stage >= 1;
+    reveal.disabled = stage !== 1;
+    get('cmResult').hidden = stage !== 2;
+  }
+  vectors.addEventListener('click', () => { showMasses(1); reveal.focus(); });
+  reveal.addEventListener('click', () => { showMasses(2); reset.focus(); });
+  reset.addEventListener('click', () => { showMasses(0); vectors.focus(); });
+  showMasses(0);
+
+  function drawPlate(view, center, degrees, showVectors) {
+    const angle = degrees * Math.PI / 180;
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const transform = ([x, y]) => [center[0] + x * c - y * s, center[1] + x * s + y * c];
+    const corners = [[-1.05, -0.55], [1.05, -0.55], [1.05, 0.55], [-1.05, 0.55]]
+      .map(transform);
+    const p = corners[2];
+    view.grid();
+    view.plate(corners);
+    if (showVectors) {
+      view.arrow(origin, p, purple, get('rigidLabelPosition'), -15, -31);
+      view.arrow(origin, center, blue, get('rigidLabelCM'), 4, 7);
+      view.arrow(center, p, green, get('rigidLabelRelative'), 13, -14);
+      view.dot(p, blue);
+      view.text(p, 'i', blue, 9, -8);
+    } else {
+      for (const y of [-0.29, 0.29]) {
+        for (const x of [-0.8, -0.4, 0, 0.4, 0.8]) {
+          view.dot(transform([x, y]), blue);
+        }
+      }
+    }
+    view.dot(center, red);
+    view.text(center, 'CM', red, -33, 18);
+  }
+
+  const motion = plot('rigidPose', 11);
+  const x = get('rigidX'), y = get('rigidY'), angle = get('rigidAngle');
+  function updatePose() {
+    drawPlate(motion, [Number(x.value), Number(y.value)], Number(angle.value), false);
+    get('rigidXOut').value = Number(x.value).toFixed(1) + ' m';
+    get('rigidYOut').value = Number(y.value).toFixed(1) + ' m';
+    get('rigidAngleOut').value = angle.value + '°';
+  }
+  [x, y, angle].forEach(input => input.addEventListener('input', updatePose));
+  updatePose();
+  drawPlate(plot('rigidPosition', 11), [5, 2.5], 65, true);
+})();
+</script>
+<script>
+(() => {
+ const rotor = document.getElementById('rbRotor');
+ const turn = rotor.animate([{transform:'rotate(0deg)'},{transform:'rotate(-360deg)'}], {duration:7500, iterations:Infinity});
+ const button = document.getElementById('rbPause');
+ button.onclick = () => {
+   if (turn.playState === 'paused') { turn.play(); button.textContent='Pause rotation'; }
+   else { turn.pause(); button.textContent='Resume rotation'; }
+ };
+})();
+</script><script>
+(() => {
+  const scene = document.getElementById('pairScene');
+  const group = document.getElementById('pairForces');
+  const cm = document.getElementById('pairCenter');
+  const play = document.getElementById('pairPlay');
+  function element(tag, attributes) {
+    const el = document.createElementNS(scene.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+    group.append(el);
+    return el;
+  }
+  const bodies = [1, 2].map(i => {
+    const internal = element('line', {stroke:'#245d9e','stroke-width':3,'marker-end':'url(#pairBlue)'});
+    const external = element('line', {stroke:'#077556','stroke-width':3,'marker-end':'url(#pairGreen)'});
+    const point = element('circle', {r:7,fill:'#223d5c'});
+    const label = element('text', {'font-size':15,fill:'#245d9e',stroke:'white','stroke-width':3,'paint-order':'stroke'});
+    label.textContent = i === 1 ? 'F₁₂' : 'F₂₁';
+    const index = element('text', {'font-size':15});
+    index.textContent = i;
+    return {internal, external, point, label, index};
+  });
+  let time = 0, frame = 0, last = 0;
+  function place(el, keys, values) {
+    keys.forEach((key, i) => el.setAttribute(key, values[i]));
+  }
+  function draw() {
+    const u = time / 16;
+    const cx = 95 + 470*u, cy = 198 - 492*u*(1-u);
+    place(cm, ['cx','cy'], [cx,cy]);
+    bodies.forEach((body,i) => {
+      const angle = time*0.46 + i*Math.PI;
+      const c = Math.cos(angle), s = Math.sin(angle);
+      const x = cx+56*c, y = cy+56*s;
+      place(body.point,['cx','cy'],[x,y]);
+      place(body.internal,['x1','y1','x2','y2'],[x,y,x-29*c,y-29*s]);
+      place(body.external,['x1','y1','x2','y2'],[x,y,x,y+20]);
+      place(body.label,['x','y'],[x-23*c+4,y-23*s-7]);
+      place(body.index,['x','y'],[x+10,y+2]);
+    });
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = time >= 16 ? 'Replay' : time ? 'Resume' : 'Play';
+  }
+  function tick(now) {
+    const prev = time;
+    time += last ? Math.min((now-last)/1000,0.1) : 0;
+    last = now;
+    if ((prev < 8 && time >= 8) || time >= 16) {
+      time = prev < 8 ? 8 : 16;
+      draw(); stop(); return;
+    }
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  play.onclick = () => {
+    if (frame) { stop(); return; }
+    if (time >= 16) time=0;
+    last=0;
+    play.textContent='Pause';
+    frame=requestAnimationFrame(tick);
+  };
+  document.getElementById('pairReset').onclick = () => {time=0; stop(); draw();};
+  new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting && frame) stop();
+  }).observe(scene);
+  draw();
+})();
+</script><script>document.querySelectorAll('.rbSteps').forEach(box=>{
+  const button=box.querySelector('button');
+  button.onclick=()=>{
+    const next=box.querySelector('[hidden]');
+    if(next){next.hidden=false; button.textContent=box.querySelector('[hidden]')?'Next step':'Reset';}
+    else {Array.from(box.children).slice(1,-1).forEach(el=>el.hidden=true);button.textContent='Next step';}
+  };
+});
+const rollChoice=document.querySelector('#rollChoice');
+function rollValues(){
+  const i=rollChoice.selectedIndex;
+  document.querySelectorAll('.rollI').forEach((el,j)=>el.hidden=i!==j);
+  const translation=0.5*7.25*(0.105*2*Math.PI)**2;
+  const rot=0.5*[0.4,2/3,0.5,1][i]*7.25*0.105**2*(2*Math.PI)**2;
+  document.querySelectorAll('.rollValue').forEach((el,j)=>el.textContent=[translation,rot,translation+rot][j].toFixed(3)+' J');
+}
+rollValues();
+rollChoice.addEventListener('change',rollValues);
+document.querySelector('#rollShow').onclick=function(){document.querySelectorAll('.rollValue').forEach(el=>el.hidden=false);this.hidden=true;};
+document.querySelectorAll('.motionCase').forEach(box=>{
+ const kind=box.dataset.kind,canvas=box.querySelector('canvas'),g=canvas.getContext('2d'),button=box.querySelector('button');
+ let t=0,angle=0,frame=0,last=0;
+ function circle(x,y,r,color){g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=color;g.fill();}
+ function line(x,y,X,Y,color,width){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=color;g.lineWidth=width;g.stroke();}
+ function draw(dt){
+  const u=Math.min(1,Math.max(0,(t-1)/5)),r=1-0.8*u;
+  g.fillStyle=kind==='star'?'#0b152b':'#f2f7fb';g.fillRect(0,0,600,200);
+  g.save();g.translate(300,100);
+  if(kind==='rolling'){
+   const i=rollChoice.selectedIndex,distance=t*54,x=-250+distance;
+   line(-300,39,300,39,'#748596',3);
+   g.translate(x,0);
+   if(i===0){
+    const light=g.createRadialGradient(14,-16,1,0,0,42);
+    light.addColorStop(0,'#a3e1ec');light.addColorStop(.35,'#18a4c2');
+    light.addColorStop(.75,'#096ba5');light.addColorStop(1,'#123e79');
+    circle(0,0,39,light);
+   }
+   g.rotate(distance/39);
+   if(i===1){
+    // Project a tilted latitude/longitude grid. Draw rear arcs first.
+    for(const front of [false,true]){
+     g.strokeStyle=front?'#294f82':'#b9cada';
+     g.lineWidth=front?1.25:.8;
+     for(let curve=0;curve<19;curve++){
+      g.beginPath();
+      let connected=false;
+      for(let step=0;step<=96;step++){
+       const u=step/96;
+       const lat=curve<12?(u-.5)*Math.PI:(curve-15)*Math.PI/9;
+       const lon=curve<12?curve*Math.PI/6:u*2*Math.PI;
+       const X=Math.cos(lat)*Math.cos(lon),Y=Math.sin(lat),Z=Math.cos(lat)*Math.sin(lon);
+       const y=.94*Y-.342*Z,z=.342*Y+.94*Z;
+       if((z>=0)!==front){connected=false;continue;}
+       if(connected)g.lineTo(39*X,39*y);else g.moveTo(39*X,39*y);
+       connected=true;
+      }
+      g.stroke();
+     }
+    }
+    g.beginPath();g.arc(0,0,39,0,2*Math.PI);g.stroke();
+   }
+   if(i>=2){
+    circle(0,0,39,i===2?'#688bb2':'#33597f');
+    if(i===3)circle(0,0,30,'#f2f7fb');
+    line(0,0,0,36,'#90501b',2);
+   }
+   circle(0,36,3,'#ffb533');
+  }else if(kind==='star'){
+   for(let j=0;j<46;j++)circle((j*113)%597-298,(j*71)%195-97,1,'#cedff7');
+   const rad=68*(1-0.72*u);angle+=dt*0.4/(1-0.72*u)**2;
+   const glow=g.createRadialGradient(0,0,rad*.5,0,0,rad*1.4);
+   glow.addColorStop(0,'#fff794');glow.addColorStop(.52,'#ff871d');glow.addColorStop(1,'transparent');circle(0,0,rad*1.4,glow);
+   circle(0,0,rad,'#ffba36');
+   for(let j=0;j<70;j++){const lat=Math.sin(j*17)*1.4,lon=j*23+angle;if(Math.cos(lon)>0)circle(rad*Math.cos(lat)*Math.sin(lon),rad*Math.sin(lat),rad*.035,j%2?'#f18a27':'#ffe274');}
+  }else if(kind==='skater'){
+   angle+=dt*0.42/r**2;g.rotate(angle);line(-75*r,0,75*r,0,'#e4aa83',9);
+   circle(-75*r,0,6,'#356793');circle(75*r,0,6,'#356793');circle(0,0,14,'#7d487a');circle(0,-3,9,'#704a39');
+  }else{
+   const capture=kind==='capture';angle+=dt*(capture?(t>=2?0.591:0):2*Math.PI/(1+0.4*u*u)*0.3);
+   g.rotate(angle);circle(0,0,72,'#b6d3df');line(0,0,72,0,'#4f7a92',3);
+   if(capture)circle(72,Math.min(0,(t-2)*48),7,'#c45832');
+   else {circle(72*u,0,8,'#ca823e');circle(72*u,-2,5,'#815944');}
+  }
+  g.restore();
+ }
+ function tick(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;t+=dt;draw(dt);
+  if(kind!=='capture' && t>=9){frame=0;button.textContent='Replay';}else frame=requestAnimationFrame(tick);}
+ button.onclick=()=>{if(frame){cancelAnimationFrame(frame);frame=0;button.textContent='Resume';return;}
+  if(kind!=='capture' && t>=9){t=0;angle=0;}last=0;button.textContent='Pause';frame=requestAnimationFrame(tick);};
+ if(kind==='rolling')rollChoice.addEventListener('change',()=>draw(0));
+ draw(0);
+});
+</script></body>
 </html>
